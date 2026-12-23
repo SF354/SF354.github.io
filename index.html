@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum analysis group</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfcf9;color:#152f31;font:16px/1.6 Arial,sans-serif}header,nav,.line,footer,.brand,.person,.item{display:flex;align-items:center;justify-content:space-between;gap:16px}header,main,footer{width:min(1140px,90%);margin:auto}header{min-height:89px}a,button{color:#006b62;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}.brand{font: bold 22px Georgia;letter-spacing:-.8px;color:#113a38;gap:10px}.brand svg{width:45px;height:45px}nav{gap:clamp(15px,2vw,35px);font-size:15px}nav a{padding:30px 0;color:#243a3b;border-bottom:3px solid transparent}nav a[aria-current]{color:#006c60;border-color:#008573}button{background:none;border:1px solid #b3ccc6;padding:7px 14px;border-radius:30px;font:inherit;font-size:14px}button[aria-pressed=true],button:hover{background:#085e57;color:white}#menu{display:none}
+.hero{position:relative;background:linear-gradient(110deg,#e8f2ee,#d9ede7);overflow:hidden;padding:54px 5%;border-radius:5px}.intro{width:54%;position:relative;z-index:1}.art{position:absolute;right:0;top:2%;width:46%;height:96%}small,footer,time,.tag{font:12px/1.6 Consolas,monospace;color:#496764}small{letter-spacing:2px;color:#00665a;font-weight:bold;text-transform:uppercase}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15;margin:0}h1{font-size:58px;letter-spacing:-2px}.hero h1{font-size:82px;letter-spacing:-4px;margin:8px 0 14px}p{color:#425856;margin:10px 0 20px}.intro p{font:19px/1.55 Georgia;color:#304b48}.more{font-size:14px;font-weight:bold}.more span{margin-left:5px;font-size:18px}.cols{display:grid;grid-template-columns: 1fr 1.28fr;gap:7%;margin:42px 0}.line{padding-bottom:16px;border-bottom:1px solid #92ada6}h2{font-size:32px;letter-spacing:-1px}h3{font-size:21px}.person,.item{padding:15px 0;border-bottom:1px solid #d9e2df}.person{justify-content:start}.person b{font:18px Georgia}.person em{margin-left:auto;font:14px Arial;color:#546b69}.avatar{display:grid;place-items:center;background:#deece6;color:#246258;border-radius:100%;width:35px;height:35px;font:14px Georgia}.person:nth-child(odd) .avatar{background:#e9e6db;color:#685b39}.item{align-items:baseline;justify-content:start;gap:24px;padding:20px 0}.item time{flex:none;font-size:14px}.item p{margin:6px 0 0;font-size:14px}.news a{font:20px Georgia}.page{padding:45px 0;min-height:70vh;border-top:1px solid #c4d6d1}.page h2{margin-top:40px;padding-bottom:13px;border-bottom:1px solid #9cb6ae}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}summary{cursor:pointer;color:#006b62}details{margin:20px 0}details p{margin:5px 0}.tag{display:inline-block;background:#e1eee9;padding:1px 8px;margin-top:8px}.pdf{margin-left:auto;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}.portrait,.photo{display:grid;place-items:center;background:#e4eee9;aspect-ratio:5/4;margin-bottom:14px;color:#49716b;font:42px Georgia}.photo{aspect-ratio:1.65;font:16px Arial}.gallery{grid-template-columns:1fr 1fr}footer{padding:22px 0;border-top:1px solid #c6d6d1;margin-top:30px;flex-wrap:wrap}
+@media(max-width:1050px){#menu{display:block}header{flex-wrap:wrap;min-height:76px;padding:14px 0}nav{display:none;width:100%;gap:0}nav.open{display:grid}nav a{padding:8px}.cols{gap:4%}.intro{width:60%}.hero{padding:32px 4%}.art{right:-3%;width:43%}}
+@media(max-width:760px){.brand{font-size:19px}.brand svg{width:34px}.cols{display:block;margin:30px 0}.news{margin-top:34px}.hero{padding:28px 7% 0}.intro{width:100%}.art{position:static;width:100%;height:205px;display:block}.hero h1{font-size:58px}.intro p{font-size:17px}h1{font-size:42px}h2{font-size:26px}.item{display:block}.item time,.pdf{display:block;margin:5px 0}.grid{grid-template-columns:1fr 1fr;gap:12px}.person{gap:10px}.person em{font-size:12px}.gallery{grid-template-columns:1fr}.page{padding-top:30px}}
+
+.hero h1{font-size:clamp(46px,5.4vw,74px);line-height:1.04;letter-spacing:-.045em;margin:6px 0 30px}
+.hero{min-height:360px;display:flex;align-items:center}
+.actions{display:flex;gap:30px}.empty{font:italic 17px Georgia;color:#617570;margin-top:22px}
+img{object-fit:cover;display:block}.portrait,.photo{width:100%}.item>div,.person b{min-width:0;overflow-wrap:anywhere}
+button:disabled{background:none;color:#657575;cursor:default}
+main{min-height:calc(100vh - 195px)}
+@media(max-width:760px){.hero{display:block}.intro{width:100%}.hero h1{font-size:clamp(32px,10.8vw,60px)}.brand{font-size:clamp(14px,4.5vw,19px);gap:5px}header{gap:4px}#menu{padding:6px 10px}.actions{gap:17px}.line{gap:5px}.more{white-space:nowrap}}
+
+.cn{display:block;font:15px/1.9 "Microsoft YaHei",sans-serif;color:#476860}
+.person em{max-width:46%;text-align:right}.avatar{flex:none}
+.paperbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 15px}
+.paperbar input,.paperbar select{border:1px solid #97b3aa;background:white;border-radius:5px;padding:12px;font:16px Arial;color:#163c37;min-width:0}
+.paperbar input{flex:1 1 285px}.paperbar select{flex:0 1 240px}
+.paperlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+#catalog h3{line-height:1.4}.item h3{overflow-wrap:anywhere}
+#catalog .item p{font-size:15px}.grid p{margin:6px 0}.grid .more{font-weight:normal}
+@media(max-width:420px){.person b{font-size:16px}.person em{max-width:38%}}
+
+.intro .affiliation{font:15px/1.5 Arial;color:#17665d;margin:0 0 12px}
+.intro h1{margin-bottom:18px}.profile{margin:34px 0 0;display:grid;grid-template-columns:1fr 3.5fr;gap:4%;align-items:start}
+.profile p{margin:0;line-height:1.7}.profile h2{margin-bottom:6px}
+.news article{padding:15px 0;border-bottom:1px solid #d9e2df}
+.news small{letter-spacing:1.2px}.news h3{margin:5px 0}.news h3 a{line-height:1.28}
+.news p{font-size:14px;margin:3px 0}.news p a{font:14px Arial}
+.latest .line a{font: bold 14px Arial}.latest .item{border:none;display:block}
+.latest>div+div{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}
+@media(max-width:760px){.profile,.latest>div+div{display:block}.profile p{margin-top:10px}.latest .item{padding:12px 0}.intro .affiliation{font-size:14px}}
+</style>
+<header><a class="brand" href="#home"><svg viewBox="-24 -24 48 48" id="mark"></svg>Quantum analysis group</a><button id="menu" aria-expanded="false">Menu</button><nav></nav></header>
+<main></main><footer><span>Quantum analysis group</span><a href="#home">Home ↑</a></footer>
+<script src="content.js"></script><script>
+const pages={home:'Home',proofs:'Vibe proofs',papers:'Papers',talks:'Talks',slides:'Slides & Poster',members:'Group members'}
+const labels=['Verified','Refereed','Partial result','Raw draft','Polished','Lean'], meanings=['The argument has been checked.','An independent AI reviewer accepted the argument.','The note distinguishes proved claims from open questions.','The draft has yet to be reviewed.','The author has edited the draft.','The main theorem has a formal Lean 4 verification.']
+const proofs=['The sum of the first odd numbers','A bound for the geometric mean','The harmonic series','The irrationality of √2','A telescoping sum','The parity of consecutive integers']
+const nav=document.querySelector('nav'),main=document.querySelector('main'),menu=document.querySelector('#menu')
+document.querySelector('#mark').innerHTML=Array.from({length:9},(_,i)=>'<ellipse rx="10" ry="21" transform="rotate('+i*20+')" fill="none" stroke="#006b60" stroke-width="1.4"/>').join('')
+function art(){
+let s=''
+for(let j=0;j<55;j++){
+let a=j*Math.PI*2/55,d=''
+for(let i=0;i<=480;i++){
+let t=i*Math.PI/240,r=123+54*Math.cos(3*t)+36*Math.cos(a+3*t),x=r*Math.cos(2*t),y=r*Math.sin(2*t),z=64*Math.sin(3*t)+44*Math.sin(a+3*t)
+d+=(i?'L':'M')+(x+.28*y).toFixed(1)+' '+(.72*y+.76*z-.16*x).toFixed(1)}
+s+='<path d="'+d+'" />'}
+return '<svg class="art" aria-hidden="true" viewBox="-245 -185 490 370" fill="none" stroke="#00695f" stroke-opacity=".68" stroke-width=".85">'+s+'</svg>'}
+const link=(id,t)=>'<a class="more" href="#'+id+'">'+t+' <span>→</span></a>'
+const data=window.groupData
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const url=v=>/^(https?:\/\/|assets\/|#|mailto:)/i.test(v||'')?esc(v):''
+const anchor=(v,t)=>url(v)?'<a href="'+url(v)+'">'+esc(t)+'</a>':esc(t)
+const photo=(m,c)=>url(m.photo)?'<img class="'+c+'" alt="'+esc(m.name||m.title)+'" src="'+url(m.photo)+'">':'<div class="'+c+'">'+esc((m.name||'').split(/\s+/).map(x=>x[0]).join(''))+'</div>'
+const empty='<p class="empty">Coming soon</p>'
+function rows(arr,proof=false){
+ return arr.map(r=>`<article class="item">${r.date?'<time>'+esc(r.date)+'</time>':''}<div><h3>${anchor(r.url,r.title)}</h3>${r.text?'<p>'+esc(r.text)+'</p>':''}${(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join(' ')}</div>${proof&&url(r.url)?'<a class="pdf" href="'+url(r.url)+'" target="_blank" rel="noopener">PDF ↗</a>':''}</article>`).join('')||empty
+}
+function home(){return `<section class="hero"><div class="intro"><h1>Quantum<br>analysis group</h1>
+<p class="affiliation">${esc(data.affiliation)}</p><p>${esc(data.interests)}</p>
+<div class="actions">${link('proofs','Vibe proofs')}${link('papers','Papers')}</div></div>${art()}</section>
+<section class="profile"><div><small>Group leader</small><h2>Li Gao</h2><a class="more" href="https://sites.google.com/site/ligaomath/">Academic homepage ↗</a></div><p>${esc(data.bio)}</p></section>
+<div class="cols"><section><div class="line"><h2>Group members</h2>${link('members','View group')}</div>
+${data.members.map(m=>`<div class="person">${photo(m,'avatar')}<b>${anchor(m.url,m.name)}</b><em>${esc(m.role)}</em></div>`).join('')||empty}</section>
+<section class="news"><div class="line"><h2>News</h2></div>
+${data.news.map(n=>`<article><small>${esc(n.label||n.date)}</small><h3>${anchor(n.url,n.title)}</h3><p>${esc(n.text)}</p>${n.note?'<p>'+esc(n.note)+'</p>':''}${n.paper?'<p>'+anchor(n.paper,'Read the preprint ↗')+'</p>':''}</article>`).join('')}</section></div>
+<section class="news latest"><div class="line"><h2>Recent preprints</h2>${link("papers","All papers")}</div><div>${data.preprints.slice(0,3).map(r=>`<div class="item"><div><h3>${anchor("https://arxiv.org/abs/"+r.arxiv,r.title)}</h3><p>${esc(r.authors)}</p></div></div>`).join("")}</div></section>`}
+function filter(k){
+ document.querySelectorAll('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ document.querySelector('#list').innerHTML=rows(data.proofs.filter(r=>!k||r.tags?.includes(labels[k-1])),true)
+}
+
+const allPapers=[...data.preprints,...data.published]
+function byMember(p,name){return !name||p.authors.split(', ').includes(name)}
+function memberPapers(m){
+ const count=allPapers.filter(p=>byMember(p,m.name)).length
+ return count?link('papers?author='+encodeURIComponent(m.name),'Papers ('+count+')'):''
+}
+function paperPage(){
+ return `<p>Selected works by current members, including work at previous institutions.</p>
+ <div class="paperbar"><input type="search" id="query" aria-label="Search papers" placeholder="Search titles, authors, years or IDs" oninput="showPapers()">
+ <select aria-label="Group member" id="author" onchange="showPapers()"><option value="">All members</option>${data.members.map(m=>'<option>'+esc(m.name)+'</option>').join('')}</select>
+ <button onclick="clearPapers()">Reset</button></div><div id="catalog"></div>`
+}
+function clearPapers(){
+ history.replaceState(null,'','#papers')
+ document.querySelector('#query').value=''
+ document.querySelector('#author').value=''
+ showPapers()
+}
+function showPapers(){
+ const name=document.querySelector('#author').value
+ const q=document.querySelector('#query').value.toLowerCase().trim()
+ const part=(label,list)=>{
+ const hits=list.filter(p=>byMember(p,name)&&Object.values(p).join(' ').toLowerCase().includes(q))
+ if(!hits.length)return ''
+ return '<h2>'+label+' ('+hits.length+')</h2>'+hits.map(p=>{
+ const abs=p.arxiv?'https://arxiv.org/abs/'+p.arxiv:'',doi=p.doi?'https://doi.org/'+p.doi:''
+ return `<article class="item"><time>${esc(p.date)}</time><div><h3>${anchor(doi||abs,p.title)}</h3>
+ <p>${esc(p.authors)}</p>${p.venue?'<p><i>'+esc(p.venue)+'</i></p>':''}
+ <div class="paperlinks">${doi?anchor(doi,'DOI ↗'):''}${abs?anchor(abs,'arXiv:'+p.arxiv)+anchor('https://arxiv.org/pdf/'+p.arxiv,'PDF ↗'):''}</div></div></article>`
+ }).join('')
+ }
+ document.querySelector('#catalog').innerHTML=(part('arXiv Preprints',data.preprints)+part('Published Papers',data.published))||'<p>No matching papers in this collection.</p>'
+}
+function body(id){
+ if(id==='proofs')return `<details><summary>Proof status guide</summary>${labels.map((l,i)=>'<p><b>'+l+'</b> — '+meanings[i]+'</p>').join('')}<a href="https://paatai.github.io/ai-proofs/">Classification by Paata Ivanisvili ↗</a></details>
+ <div class="filters">${['All',...labels].map((l,i)=>'<button '+(i&&!data.proofs.some(r=>r.tags?.includes(l))?'disabled':'')+' onclick="filter('+i+')">'+l+'</button>').join('')}</div><div id="list"></div>`
+ if(id==='papers')return paperPage()
+ if(id==='members')return '<div class="grid">'+data.members.map(m=>'<div>'+photo(m,'portrait')+'<h3>'+anchor(m.url,m.name)+'</h3><span class="cn" lang="zh">'+esc(m.cn)+'</span><p>'+esc(m.role)+'</p>'+memberPapers(m)+'</div>').join('')+'</div><h2>Activities & Gallery</h2>'+(data.gallery.length?'<div class="grid gallery">'+data.gallery.map(m=>'<div>'+photo(m,'photo')+'<h3>'+esc(m.title)+'</h3><time>'+esc(m.date)+'</time></div>').join('')+'</div>':empty)
+ return data[id].length?rows(data[id]):''
+}
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+nav.onclick=closeMenu
+function render(){let id=location.hash.slice(1).split('?')[0];if(!Object.hasOwn(pages,id))id='home'
+closeMenu();nav.innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" '+(k===id?'aria-current="page"':'')+'>'+v+'</a>').join('')
+main.innerHTML=id==='home'?home():'<section class="page"><h1>'+pages[id]+'</h1>'+body(id)+'</section>'
+if(id==='papers'){
+ document.querySelector('#author').value=new URLSearchParams(location.hash.split('?')[1]).get('author')||''
+ showPapers()
+}
+if(id==='proofs')filter(0);document.title=pages[id]+' | Quantum analysis group';window.scrollTo(0,0)}
+onhashchange=render;render()
+</script></html>
+
